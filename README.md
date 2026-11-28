@@ -32,7 +32,11 @@ In PowerShell, set the MySQL password and a fresh JWT signing key in the termina
 ```powershell
 $env:SPRING_DATASOURCE_USERNAME = "root"
 $env:SPRING_DATASOURCE_PASSWORD = Read-Host "Local MySQL password"
-$env:APP_JWT_SECRET = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+$secretBytes = New-Object byte[] 32
+$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($secretBytes)
+$env:APP_JWT_SECRET = [Convert]::ToBase64String($secretBytes)
+$rng.Dispose()
 ```
 
 Start the backend from the `Backend` directory. Hibernate creates or updates the application's tables in `nexus_hub` at startup.
