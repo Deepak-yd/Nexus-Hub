@@ -20,16 +20,13 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        // Re-hash passwords for all users using Spring's BCryptPasswordEncoder
+        // Keep one demo account for each application role.
         reseedUser("admin", "admin123", Role.ADMIN);
         reseedUser("faculty1", "password123", Role.FACULTY);
-        reseedUser("faculty2", "password123", Role.FACULTY);
         reseedUser("student1", "password123", Role.STUDENT);
-        reseedUser("student2", "password123", Role.STUDENT);
-        reseedUser("student3", "password123", Role.STUDENT);
         
         seedGlobalData();
-        System.out.println("[DataSeeder] All user passwords re-synchronized with Spring BCrypt.");
+        System.out.println("[DataSeeder] Demo account passwords synchronized with Spring BCrypt.");
     }
 
     @Autowired
